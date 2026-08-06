@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ledwall-calc-v1';
+const CACHE_NAME = 'ledwall-calc-v2'; // <-- Modificato in v2 per forzare l'aggiornamento!
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -38,11 +38,9 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.match(event.request)
       .then((response) => {
-        // Ritorna il file dalla cache se presente, altrimenti lo scarica dal web
         return response || fetch(event.request);
       })
       .catch(() => {
-        // Se tutto fallisce (offline completo e file non in cache), ritorna index.html
         if (event.request.mode === 'navigate') {
           return caches.match('./index.html');
         }
